@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صيدلية القفال - الإسكندرية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ════════════ STORE ════════════ -->
+<div id="sv">
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="ov" onclick="closeCart()"></div>
+
+<!-- FLOATING WA -->
+<div class="wa-float" onclick="openWA()" title="تواصل معنا">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</div>
+
+<!-- DEAL OF DAY POPUP -->
+<div class="pop-ov" id="dod-pop">
+  <div class="pop-box">
+    <div class="pop-badge">🔥 عرض اليوم الحصري</div>
+    <h2 id="dod-title">عرض خاص!</h2>
+    <p id="dod-desc">احصل على أفضل الأسعار اليوم فقط</p>
+    <button class="pop-btn" onclick="closeDod();filterCat('offers')">🛒 تسوق العروض</button>
+    <button class="pop-close" onclick="closeDod()">لا شكراً، تخطي</button>
+  </div>
+</div>
+
+<!-- RATING POPUP -->
+<div class="rpop" id="rpop">
+  <div class="rbox">
+    <h3 id="rpop-nm">تقييم المنتج</h3>
+    <p>اختر تقييمك</p>
+    <div class="star-sel" id="star-sel">
+      <span onclick="selStar(1)">⭐</span>
+      <span onclick="selStar(2)">⭐</span>
+      <span onclick="selStar(3)">⭐</span>
+      <span onclick="selStar(4)">⭐</span>
+      <span onclick="selStar(5)">⭐</span>
+    </div>
+    <button class="rbox-btn" onclick="submitRating()">إرسال التقييم</button>
+    <br><br>
+    <button class="pop-close" onclick="closeRating()">إلغاء</button>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer" id="drw">
+  <div class="dh">
+    <h3>🛒 سلة الطلبات</h3>
+    <button class="dc" onclick="closeCart()">×</button>
+  </div>
+  <div class="db2" id="cart-body"><div class="ec">🛒<br>السلة فارغة</div></div>
+  <div id="cart-ft" style="display:none" class="df">
+    <div class="coup-row">
+      <input type="text" id="coup-in" placeholder="كود الخصم..." style="text-transform:uppercase">
+      <button class="coup-apply" onclick="applyCoupon()">تطبيق</button>
+    </div>
+    <div class="coup-msg" id="coup-msg"></div>
+    <div class="tot-row"><span>الإجمالي</span><span id="c-tot">0 ج</span></div>
+    <div class="disc-row" id="disc-row" style="display:none"><span>خصم الكوبون</span><span id="disc-val"></span></div>
+    <button class="wa-btn" onclick="sendWA()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      اطلب عبر واتساب
+    </button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="logo" onclick="showStore()">
+      <div class="logo-ic">ق</div>
+      <div class="logo-tx">صيدلية القفال<span class="logo-sub">الإسكندرية · 24 ساعة</span></div>
+    </div>
+    <div class="sw">
+      <span class="sic">🔍</span>
+      <input id="si" type="text" placeholder="ابحث عن دواء أو منتج..." oninput="doSearch(this.value)" onfocus="showSD()" onblur="setTimeout(hideSD,200)">
+      <div class="sres" id="sres"></div>
+    </div>
+    <div class="hdr-r">
+      <span class="bdg bdg-o">24 ساعة</span>
+      <span class="bdg bdg-d">توصيل 🚴</span>
+      <button class="cart-btn" onclick="openCart()">🛒 <span class="cn" id="ccnt">0</span></button>
+    </div>
+  </div>
+  <nav class="nav">
+    <ul id="nav-ul">
+      <li><a class="on" onclick="navF('all',this)">الكل</a></li>
+      <li><a onclick="navF('vitamins',this)">فيتامينات</a></li>
+      <li><a onclick="navF('pain',this)">مسكنات</a></li>
+      <li><a onclick="navF('skin',this)">عناية بشرة</a></li>
+      <li><a onclick="navF('baby',this)">أطفال</a></li>
+      <li><a onclick="navF('diabetes',this)">سكر وضغط</a></li>
+      <li><a onclick="navF('cold',this)">برد وأنفلونزا</a></li>
+      <li><a onclick="navF('offers',this)">العروض 🔥</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="ticker-w"><div class="ticker" id="ticker"></div></div>
+
+<div class="hero">
+  <div class="hero-in">
+    <h1>🏥 صيدلية القفال</h1>
+    <p>صحتك أمانتنا · ميناء البصل · الإسكندرية</p>
+    <div class="rat"><span class="stars">★★★★☆</span> 4.2 <span style="opacity:.75;font-size:10px">(57 تقييم)</span></div>
+    <div class="h-badges">
+      <span class="hb">📞 03 4406855</span>
+      <span class="hb">📍 الورديان القبلي</span>
+      <span class="hb">🚴 توصيل للبيت</span>
+    </div>
+  </div>
+</div>
+
+<!-- BEST SELLERS -->
+<section class="sec" id="bs-sec">
+  <div class="sch"><h2 class="st">🏆 الأكثر طلباً</h2></div>
+  <div class="bs-g" id="bs-grid"></div>
+</section>
+
+<!-- OFFERS -->
+<section class="sec">
+  <div class="sch"><h2 class="st">عروض اليوم 🔥</h2></div>
+  <div class="off-grid" id="off-grid"></div>
+</section>
+
+<!-- CATS -->
+<section class="sec">
+  <div class="sch"><h2 class="st">الأقسام</h2></div>
+  <div class="cats">
+    <div class="cat on" onclick="filterCat('all',this)"><span class="cat-ic">💊</span><span class="cat-nm">الكل</span></div>
+    <div class="cat" onclick="filterCat('vitamins',this)"><span class="cat-ic">🍋</span><span class="cat-nm">فيتامينات</span></div>
+    <div class="cat" onclick="filterCat('pain',this)"><span class="cat-ic">💆</span><span class="cat-nm">مسكنات</span></div>
+    <div class="cat" onclick="filterCat('skin',this)"><span class="cat-ic">✨</span><span class="cat-nm">عناية بشرة</span></div>
+    <div class="cat" onclick="filterCat('baby',this)"><span class="cat-ic">👶</span><span class="cat-nm">أطفال</span></div>
+    <div class="cat" onclick="filterCat('diabetes',this)"><span class="cat-ic">🩺</span><span class="cat-nm">سكر وضغط</span></div>
+    <div class="cat" onclick="filterCat('cold',this)"><span class="cat-ic">🤧</span><span class="cat-nm">برد وأنفلونزا</span></div>
+    <div class="cat" onclick="filterCat('offers',this)"><span class="cat-ic">🔥</span><span class="cat-nm">العروض</span></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec">
+  <div class="sch">
+    <h2 class="st" id="ptitle">جميع المنتجات</h2>
+    <span class="sa" onclick="filterCat('all')">عرض الكل</span>
+  </div>
+  <div class="prods" id="pgrid"></div>
+</section>
+
+<div class="cta">
+  <h2>🚴 وصّلنالك على بيتك!</h2>
+  <p>اطلب الأدوية والمنتجات وهتوصلك في أسرع وقت<br>منطقة ميناء البصل والوردية · الإسكندرية</p>
+  <button class="cta-btn" onclick="openCart()">🛒 اطلب دلوقتي</button>
+</div>
+
+<section class="sec">
+  <div class="sch"><h2 class="st">معلومات الصيدلية</h2></div>
+  <div class="info-g">
+    <div class="ic"><span class="ii">⏰</span><div class="il">ساعات العمل</div><div class="iv g">مفتوح 24 ساعة / 7 أيام</div></div>
+    <div class="ic"><span class="ii">📞</span><div class="il">التليفون</div><div class="iv">03 4406855</div></div>
+    <div class="ic"><span class="ii">📍</span><div class="il">العنوان</div><div class="iv">الورديان القبلي، قسم ميناء البصل، الإسكندرية</div></div>
+    <div class="ic"><span class="ii">⭐</span><div class="il">تقييم Google</div><div class="iv">4.2 من 5 (57 تقييم)</div></div>
+    <div class="ic"><span class="ii">🚴</span><div class="il">التوصيل</div><div class="iv">متاح للمنطقة المحيطة</div></div>
+    <div class="ic"><span class="ii">💊</span><div class="il">الخدمات</div><div class="iv">أدوية · مكملات · عناية</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">🏥 صيدلية القفال</div>
+  <div class="fi">📍 الورديان القبلي، قسم ميناء البصل، الإسكندرية<br>📞 03 4406855 · ⏰ 24 ساعة · ⭐ 4.2/5</div>
+  <div class="fls">
+    <a onclick="openCart()">🛒 اطلب الآن</a>
+    <a onclick="goAdm()">⚙️ لوحة الإدارة</a>
+  </div>
+  <div class="fc">© 2025 صيدلية القفال · جميع الحقوق محفوظة</div>
+</footer>
+</div><!-- /sv -->
+
+<!-- ════════════ LOGIN ════════════ -->
+<div id="lv" style="display:none;min-height:100vh;display:none;align-items:center;justify-content:center;background:var(--pale)">
+  <div style="background:#fff;border-radius:16px;padding:30px 22px;width:100%;max-width:320px;box-shadow:0 4px 20px rgba(0,0,0,.12);text-align:center;margin:40px auto">
+    <div style="width:56px;height:56px;background:var(--bd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;margin:0 auto 12px">ق</div>
+    <h2 style="font-size:17px;font-weight:900;color:var(--bd);margin-bottom:4px">لوحة الإدارة</h2>
+    <p style="font-size:12px;color:var(--mu);margin-bottom:18px">أدخل كلمة المرور</p>
+    <input type="password" id="pi" placeholder="••••••" style="width:100%;padding:10px;border:1.5px solid #d0dff0;border-radius:8px;font-size:16px;text-align:center;letter-spacing:4px;outline:none;font-family:'Cairo',sans-serif" onkeydown="if(event.key==='Enter')doLogin()">
+    <div id="lerr" style="color:var(--red);font-size:11px;margin-top:7px;min-height:16px"></div>
+    <br>
+    <button class="abtn pr" style="width:100%;padding:11px;font-size:13px" onclick="doLogin()">دخول</button>
+    <br><br>
+    <button class="abtn gl" style="width:100%;font-size:12px" onclick="showStore()">← العودة للموقع</button>
+  </div>
+</div>
+
+<!-- ════════════ ADMIN ════════════ -->
+<div id="av" style="display:none" class="adm">
+  <div class="adm-h">
+    <h1>⚙️ لوحة إدارة صيدلية القفال</h1>
+    <div style="display:flex;gap:8px">
+      <button class="abtn gh" onclick="showStore()">← الموقع</button>
+      <button class="abtn dn" onclick="doLogout()">خروج</button>
+    </div>
+  </div>
+  <div class="adm-tabs">
+    <div class="at on" onclick="showTab('stats',this)">📊 الإحصائيات</div>
+    <div class="at" onclick="showTab('products',this)">💊 المنتجات</div>
+    <div class="at" onclick="showTab('offers',this)">🔥 العروض</div>
+    <div class="at" onclick="showTab('orders',this)">📋 الطلبات</div>
+    <div class="at" onclick="showTab('settings',this)">⚙️ الإعدادات</div>
+  </div>
+  <div class="adm-body">
+
+    <!-- STATS -->
+    <div id="tab-stats">
+      <div class="stats-g" id="stats-g"></div>
+      <div style="font-size:14px;font-weight:900;color:var(--bd);margin-bottom:12px">🏆 أكثر المنتجات طلباً</div>
+      <div class="atbl" style="overflow-x:auto"><table style="width:100%">
+        <thead><tr><th>المنتج</th><th>القسم</th><th>مرات الطلب</th></tr></thead>
+        <tbody id="top-prods"></tbody>
+      </table></div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="tab-products" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:900;color:var(--bd)">إدارة المنتجات</div>
+        <button class="abtn pr" onclick="openAddForm()">+ إضافة منتج</button>
+      </div>
+      <!-- FORM -->
+      <div class="afw" id="pform" style="display:none">
+        <h3 id="ftitle">إضافة منتج جديد</h3>
+        <div class="fg">
+          <div class="fld"><label>اسم المنتج *</label><input id="fn" placeholder="مثال: باراسيتامول 500"></div>
+          <div class="fld"><label>القسم *</label>
+            <select id="fc">
+              <option value="pain">مسكنات</option><option value="vitamins">فيتامينات</option>
+              <option value="skin">عناية بشرة</option><option value="baby">أطفال</option>
+              <option value="diabetes">سكر وضغط</option><option value="cold">برد وأنفلونزا</option>
+              <option value="other">أخرى</option>
+            </select>
+          </div>
+          <div class="fld"><label>السعر (جنيه) *</label><input id="fp" type="number" min="0" placeholder="0"></div>
+          <div class="fld"><label>السعر قبل الخصم (اختياري)</label><input id="fop" type="number" min="0" placeholder="0"></div>
+          <div class="fld"><label>الكمية المتاحة</label><input id="fst" type="number" min="0" placeholder="اتركه فارغاً = غير محدود"></div>
+          <div class="fld"><label>أيقونة إيموجي</label><input id="fic" placeholder="💊" maxlength="4"></div>
+        </div>
+        <div class="fg f1" style="margin-top:10px">
+          <div class="fld"><label>الوصف</label><input id="fd" placeholder="وصف مختصر للمنتج"></div>
+        </div>
+        <!-- IMAGE UPLOAD -->
+        <div style="margin-top:12px">
+          <label style="font-size:11px;font-weight:800;color:var(--mu);display:block;margin-bottom:5px">صورة المنتج</label>
+          <div class="img-up-area" onclick="document.getElementById('fimg-inp').click()">
+            <input type="file" id="fimg-inp" accept="image/*" onchange="handleImgUpload(this)">
+            <div style="font-size:22px;margin-bottom:5px">📷</div>
+            <div style="font-size:12px;color:var(--mu);font-weight:700">اضغط لرفع صورة من جهازك</div>
+            <div style="font-size:10px;color:#aaa;margin-top:2px">JPG, PNG, WebP · أقل من 2MB</div>
+          </div>
+          <div class="img-prev-w">
+            <div class="img-prev" id="fprev">💊</div>
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--mu);margin-bottom:4px">معاينة الصورة</div>
+              <button class="abtn gl" style="font-size:10px;padding:4px 10px" onclick="clearImg()">🗑️ مسح الصورة</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap">
+          <label class="cbx"><input type="checkbox" id="fo"> ضمن العروض</label>
+          <label class="cbx"><input type="checkbox" id="fa2" checked> منتج نشط</label>
+          <label class="cbx"><input type="checkbox" id="fnw"> منتج جديد (شارة "جديد")</label>
+        </div>
+        <div class="fa">
+          <button class="abtn sc2" onclick="saveProd()">💾 حفظ المنتج</button>
+          <button class="abtn gl" onclick="closeForm()">إلغاء</button>
+        </div>
+      </div>
+      <!-- TABLE -->
+      <div style="overflow-x:auto">
+        <table class="atbl"><thead><tr>
+          <th>الصورة</th><th>الاسم</th><th>القسم</th><th>السعر</th><th>المخزون</th><th>عرض؟</th><th>الحالة</th><th>إجراءات</th>
+        </tr></thead><tbody id="ptbody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- OFFERS -->
+    <div id="tab-offers" style="display:none">
+      <div style="font-size:13px;font-weight:900;color:var(--bd);margin-bottom:12px">تعديل بنرات العروض</div>
+      <div class="oeg" id="oeg"></div>
+      <div style="margin-top:10px;font-size:11px;color:var(--mu)">اضغط حفظ بعد تعديل كل بنر · التغييرات تظهر فوراً في الموقع</div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="tab-orders" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="font-size:13px;font-weight:900;color:var(--bd)">سجل الطلبات الواردة</div>
+        <button class="abtn dn" style="font-size:11px" onclick="clearOrders()">🗑️ مسح السجل</button>
+      </div>
+      <div id="orders-list"><div style="text-align:center;padding:40px;color:var(--mu);font-size:13px">لا توجد طلبات بعد 📋</div></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="tab-settings" style="display:none">
+      <div class="sc">
+        <h3>📱 رقم واتساب التوصيل</h3>
+        <div class="fld" style="max-width:300px">
+          <label>الرقم بصيغة دولية (ابدأ بـ 20)</label>
+          <input type="text" id="wa-inp" placeholder="مثال: 201012345678">
+          <small style="font-size:10px;color:var(--mu);margin-top:3px">مثال: 01012345678 → تكتبها 201012345678</small>
+        </div>
+        <button class="abtn pr" style="margin-top:10px" onclick="saveWA()">💾 حفظ</button>
+      </div>
+      <div class="sc">
+        <h3>🎟️ كوبون الخصم</h3>
+        <div class="fg" style="max-width:450px">
+          <div class="fld"><label>كود الخصم</label><input type="text" id="coup-code" placeholder="مثال: QAFL10" style="text-transform:uppercase"></div>
+          <div class="fld"><label>نسبة الخصم %</label><input type="number" id="coup-disc" min="1" max="100" placeholder="10"></div>
+        </div>
+        <button class="abtn pr" style="margin-top:10px" onclick="saveCoupon()">💾 حفظ الكوبون</button>
+        <div id="coup-cur" style="font-size:11px;color:var(--grn);margin-top:8px;font-weight:800"></div>
+      </div>
+      <div class="sc">
+        <h3>🔒 تغيير كلمة المرور</h3>
+        <div class="fg" style="max-width:440px">
+          <div class="fld"><label>كلمة المرور الجديدة</label><input type="password" id="np"></div>
+          <div class="fld"><label>تأكيد كلمة المرور</label><input type="password" id="cp"></div>
+        </div>
+        <button class="abtn pr" style="margin-top:10px" onclick="chgPass()">🔒 تغيير</button>
+      </div>
+      <div class="sc">
+        <h3>⚠️ إعادة ضبط البيانات</h3>
+        <p style="font-size:12px;color:var(--mu);margin-bottom:10px">سيحذف هذا جميع التعديلات ويعيد البيانات الافتراضية</p>
+        <button class="abtn dn" onclick="resetAll()">🗑️ إعادة ضبط كل البيانات</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
